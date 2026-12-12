@@ -1,0 +1,11 @@
+.next/
+node_modules/
+coverage/
+out/
+package-lock.json
+next-env.d.ts
+public/
+assets/
+mockups/
+AGENTS.md
+* 2.*
