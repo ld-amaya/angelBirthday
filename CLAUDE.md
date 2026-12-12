@@ -41,12 +41,15 @@ or `main`.
 - Pure logic in `src/lib/` and `src/config/`: Vitest unit tests next to each file.
 - Route handlers: Vitest calls the exported handler (e.g. `GET()`) directly and checks
   status, headers and body. No server, no network.
-- From #2, the Google Sheets client is mocked in tests; tests never touch a real Sheet.
+- From #2, the Apps Script that writes to the Sheet is reached with a mocked `fetch` in
+  tests; tests never touch the real script or Sheet.
 
 ## Privacy
 
-- Guest names and phone numbers live only in the Google Sheet (ticket #2). Never in the
-  repo, logs, fixtures, tests or screenshots. Tests and demo data use fictional people.
+- Guest names and phone numbers live only in the Google Sheet (ticket #2) and in the
+  guest's own browser (`localStorage`). Never in the repo, logs, fixtures, tests or
+  screenshots: server logs carry reply ids and counts only. Tests and demo data use
+  fictional people and 555-01xx numbers.
 - Lou's contact number, (408) 981-7151, is published on the page on purpose (Lou asked).
   Don't flag or remove it. Tests still use fictional numbers.
 - Screenshots of this page may show the real cropped photo and Lou's number (both public
@@ -56,15 +59,26 @@ or `main`.
   show on the page. The uncropped original must never be copied into the repo.
 - `assets/` (source photos) and `mockups/` (design files) are local-only and gitignored.
 - No secrets in the repo. Document environment variables in `.env.example`.
+- The Sheet, its Apps Script (`docs/apps-script/Code.gs`, the deployed copy) and
+  `APPS_SCRIPT_URL` are set up by following `docs/SETUP.md`. The script URL is
+  server-side only; never send it to the browser or put it in the repo.
+- `APPS_SCRIPT_URL` is set in Vercel for Production only. Previews (`develop`) and any
+  other production build answer 503 "sign-up isn't open yet"; `npm run dev` uses the
+  in-memory store. Previews must never write to Lou's real Sheet.
 
 ## Code layout
 
 - `src/config/` – event facts and site URL. Change things here, not in components.
-- `src/lib/` – pure logic (countdown, `.ics`, Google Calendar link) with Vitest tests next
-  to each file (`*.test.ts`).
-- `src/components/` – React components. Only the countdown is a client component; it reads
-  the clock after mount so server and browser HTML match.
-- `src/app/` – the page, layout, the `.ics` route and the link-preview image.
+- `src/lib/` – pure logic (countdown, `.ics`, Google Calendar link, sign-up validation
+  shared by the form and the server) with Vitest tests next to each file (`*.test.ts`).
+- `src/server/` – server-only code: the `RsvpStore` interface, the Apps Script store (one
+  `fetch` POST per answer to the web app bound to the Sheet, which updates the row by ID
+  or appends it, as text) and the in-memory store used in development and tests.
+- `src/components/` – React components. Client components (countdown, sign-up, and
+  `WhileUpcoming`, which hides the sign-up after the event) read the clock and
+  `localStorage` only after mount, so server and browser HTML match.
+- `src/app/` – the page, layout, the `.ics` route, `POST /api/rsvp` and the
+  link-preview image.
 - Plain global CSS (`src/app/globals.css`), no UI kit, no state library. Phone first; the
   wide layout starts at 900px.
 

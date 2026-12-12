@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, type ReactNode } from "react";
+import type { ReactNode } from "react";
 import {
   describeCountdown,
   getCountdown,
@@ -8,6 +8,7 @@ import {
   unitLabel,
   type Countdown as CountdownState,
 } from "@/lib/countdown";
+import { useNow } from "./useNow";
 
 type Props = {
   /** ISO instants, so the props are plain strings from the server. */
@@ -17,30 +18,12 @@ type Props = {
   children: ReactNode;
 };
 
-const TICK_MS = 30_000;
-
 /**
  * Renders a stable placeholder on the server and on first paint, then reads the
  * clock only after mount, so the server and browser HTML always match.
  */
 export function Countdown({ startsAt, endsAt, children }: Props) {
-  const [now, setNow] = useState<Date | null>(null);
-
-  useEffect(() => {
-    const tick = () => setNow(new Date());
-    tick();
-    const id = setInterval(tick, TICK_MS);
-    // Phones pause timers in background tabs; catch up when the page is shown again.
-    const onVisible = () => {
-      if (document.visibilityState === "visible") tick();
-    };
-    document.addEventListener("visibilitychange", onVisible);
-    return () => {
-      clearInterval(id);
-      document.removeEventListener("visibilitychange", onVisible);
-    };
-  }, []);
-
+  const now = useNow();
   const countdown = now ? getCountdown(now, new Date(startsAt), new Date(endsAt)) : null;
 
   return (

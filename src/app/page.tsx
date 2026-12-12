@@ -2,17 +2,27 @@ import Image from "next/image";
 import { event, siteUrl } from "@/config/event";
 import { ContactLine } from "@/components/ContactLine";
 import { Countdown } from "@/components/Countdown";
+import { Rsvp } from "@/components/Rsvp";
+import { WhileUpcoming } from "@/components/WhileUpcoming";
 import { googleCalendarEvent } from "@/lib/calendar-entry";
 import { googleCalendarUrl } from "@/lib/google-calendar";
 import photo from "../../public/papa-angel-cropped.jpg";
 
 export default function Home() {
+  const startsAt = event.startsAt.toISOString();
+  const endsAt = event.endsAt.toISOString();
+
   return (
     <>
       <header className="topbar">
         <span className="serif">
           {event.honoree} · {event.age}
         </span>
+        <WhileUpcoming startsAt={startsAt} endsAt={endsAt}>
+          <a className="topbar-cta" href="#rsvp">
+            Let us know
+          </a>
+        </WhileUpcoming>
       </header>
 
       <main className="hero">
@@ -39,12 +49,12 @@ export default function Home() {
             {event.daysLabel} · {event.location}
           </p>
 
-          <Countdown
-            startsAt={event.startsAt.toISOString()}
-            endsAt={event.endsAt.toISOString()}
-          >
+          <Countdown startsAt={startsAt} endsAt={endsAt}>
             <div className="buttons">
-              <a className="btn primary" href={event.calendar.icsPath}>
+              <a className="btn primary" href="#rsvp">
+                Planning to come? Let us know&nbsp;<span aria-hidden="true">↓</span>
+              </a>
+              <a className="btn ghost" href={event.calendar.icsPath}>
                 Add to my calendar
               </a>
               <a
@@ -65,6 +75,12 @@ export default function Home() {
           </Countdown>
         </div>
       </main>
+
+      <WhileUpcoming startsAt={startsAt} endsAt={endsAt}>
+        <section className="rsvp" id="rsvp" aria-labelledby="rsvp-title">
+          <Rsvp />
+        </section>
+      </WhileUpcoming>
 
       <footer className="footer">
         <p className="love serif">With love, from the family</p>

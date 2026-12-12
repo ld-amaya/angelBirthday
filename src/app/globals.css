@@ -45,9 +45,23 @@ body {
   white-space: nowrap;
 }
 
-a:focus-visible {
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+h2:focus-visible {
   outline: 3px solid var(--rose-deep);
   outline-offset: 3px;
+}
+
+/* Headings take focus only so screen readers announce the next step. */
+h2:focus:not(:focus-visible) {
+  outline: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
 }
 
 /* ---------- Phone first ---------- */
@@ -237,6 +251,263 @@ h1 {
   color: var(--rose-deep);
 }
 
+/* ---------- Sign-up ---------- */
+
+.rsvp {
+  background: var(--blush);
+  padding: 40px 16px;
+}
+
+.rsvp-card {
+  max-width: 560px;
+  margin: 0 auto;
+  background: #fff;
+  border-radius: 20px;
+  padding: 28px 20px;
+  box-shadow: 0 12px 40px rgba(140, 74, 85, 0.12);
+}
+
+.rsvp-card h2 {
+  font-size: 34px;
+  font-weight: 600;
+  line-height: 1.15;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.rsvp-card .lead {
+  font-size: 17px;
+  text-align: center;
+  text-wrap: balance;
+  color: var(--muted);
+  margin: 8px 0 28px;
+}
+
+.field {
+  border: 0;
+  margin-bottom: 24px;
+}
+
+.q {
+  display: block;
+  font-weight: 600;
+  font-size: 18px;
+  margin-bottom: 10px;
+}
+
+.input {
+  display: block;
+  width: 100%;
+  min-height: 56px;
+  border: 2px solid #e2cfd1;
+  border-radius: 14px;
+  padding: 14px 16px;
+  /* 16px or more, so iPhones don't zoom into the field. */
+  font: 500 18px var(--sans);
+  background: #fff;
+  color: var(--ink);
+}
+
+.input[aria-invalid="true"] {
+  border-color: #b3261e;
+}
+
+.hint {
+  font-size: 15px;
+  color: var(--muted);
+  margin-top: 6px;
+}
+
+.hint.center {
+  text-align: center;
+}
+
+.error {
+  font-size: 16px;
+  font-weight: 600;
+  color: #b3261e;
+  margin-top: 6px;
+}
+
+.choices {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.choice {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 64px;
+  border: 2px solid #e2cfd1;
+  border-radius: 14px;
+  padding: 12px 8px;
+  text-align: center;
+  font-weight: 600;
+  font-size: 17px;
+  background: #fff;
+  cursor: pointer;
+}
+
+.choice.on {
+  border-color: var(--rose-deep);
+  background: var(--rose-deep);
+  color: #fff;
+}
+
+/* The real radio button covers the whole choice, invisibly, so any tap hits it. */
+.choice input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.choice:has(input:focus-visible) {
+  outline: 3px solid var(--rose-deep);
+  outline-offset: 3px;
+}
+
+.stepper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border: 2px solid #e2cfd1;
+  border-radius: 14px;
+  padding: 8px;
+}
+
+.stepper button {
+  width: 56px;
+  height: 52px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--blush);
+  font-size: 28px;
+  font-weight: 600;
+  color: var(--rose-deep);
+}
+
+.stepper button[aria-disabled="true"] {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.stepper output {
+  font-size: 30px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.trap {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.form-error {
+  font-size: 17px;
+  font-weight: 600;
+  color: #b3261e;
+  background: #fdecea;
+  border-radius: 12px;
+  padding: 12px 16px;
+  margin-bottom: 16px;
+}
+
+.btn.send {
+  width: 100%;
+  font: inherit;
+  font-weight: 600;
+  font-size: 18px;
+}
+
+.btn.send[aria-disabled="true"] {
+  opacity: 0.7;
+  cursor: progress;
+}
+
+.rsvp-card .contact {
+  text-align: center;
+  margin-top: 16px;
+}
+
+.done {
+  text-align: center;
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 76px;
+  height: 76px;
+  margin: 0 auto 16px;
+  border-radius: 50%;
+  background: var(--blush);
+  color: var(--rose-deep);
+  font-size: 38px;
+}
+
+.answer {
+  border: 1px solid #eedcdd;
+  border-radius: 16px;
+  padding: 10px 18px;
+  margin-bottom: 24px;
+  text-align: left;
+}
+
+.answer div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 8px 0;
+  font-size: 17px;
+}
+
+.answer div + div {
+  border-top: 1px solid #f4e8e8;
+}
+
+.answer dt {
+  color: var(--muted);
+}
+
+.answer dd {
+  font-weight: 600;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.done .buttons .btn {
+  font: inherit;
+  font-weight: 600;
+  font-size: 17px;
+}
+
+.changed {
+  font-size: 17px;
+  color: var(--muted);
+  margin-top: 16px;
+}
+
+.link-button {
+  min-height: 44px;
+  border: 0;
+  background: none;
+  padding: 9px 4px;
+  font-weight: 600;
+  color: var(--rose-deep);
+  text-decoration: underline;
+}
+
 /* ---------- Wide: photo left, text right ---------- */
 
 @media (min-width: 900px) {
@@ -256,6 +527,37 @@ h1 {
     border-bottom: 1px solid #f0e2e2;
     font-size: 22px;
     font-weight: 600;
+    justify-content: space-between;
+  }
+
+  .topbar-cta {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 10px 22px;
+    border-radius: 999px;
+    background: var(--rose-deep);
+    color: #fff;
+    font-family: var(--sans);
+    font-size: 16px;
+    text-decoration: none;
+  }
+
+  #rsvp {
+    scroll-margin-top: var(--topbar-height);
+  }
+
+  .rsvp {
+    padding: 90px 24px;
+  }
+
+  .rsvp-card {
+    border-radius: 24px;
+    padding: 44px;
+  }
+
+  .rsvp-card h2 {
+    font-size: 42px;
   }
 
   .hero {
@@ -357,6 +659,10 @@ h1 {
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+
   .btn {
     transition: filter 0.15s;
   }
