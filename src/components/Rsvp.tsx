@@ -15,7 +15,6 @@ import {
   type RsvpField,
   type SavedRsvp,
 } from "@/lib/rsvp";
-import { ContactLine } from "./ContactLine";
 
 type View = "form" | "thanks" | "welcome";
 
@@ -269,8 +268,6 @@ export function Rsvp() {
             </button>
           </p>
         )}
-
-        <ContactLine />
       </div>
     );
   }
@@ -443,8 +440,6 @@ export function Rsvp() {
       >
         {sending ? "Sending…" : "Send my answer"}
       </button>
-
-      <ContactLine />
     </form>
   );
 }
