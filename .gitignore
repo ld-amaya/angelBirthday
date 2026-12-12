@@ -1,0 +1,23 @@
+# dependencies and builds
+node_modules/
+.next/
+out/
+coverage/
+*.tsbuildinfo
+next-env.d.ts
+
+# env and secrets (service account key lives only in Vercel / .env.local)
+.env*
+!.env.example
+*service-account*.json
+
+# local-only design files and the uncropped original photo
+/assets/
+/mockups/
+
+# iCloud duplicate copies
+* 2.*
+* 2
+
+.DS_Store
+.vercel
