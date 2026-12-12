@@ -6,10 +6,9 @@ coverage/
 *.tsbuildinfo
 next-env.d.ts
 
-# env and secrets (service account key lives only in Vercel / .env.local)
+# env and secrets (APPS_SCRIPT_URL, the sign-up web app address, lives only in Vercel / .env.local)
 .env*
 !.env.example
-*service-account*.json
 
 # local-only design files and the uncropped original photo
 /assets/
